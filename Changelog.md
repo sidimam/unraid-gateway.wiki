@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.5.4 (2026-09-09)
+- Final gateway icon from the author's clean artwork (no stray marks): `assets/icon.png` (light, used by the Unraid template, Community Applications and GitHub), `assets/icon-dark.png`, web UI icon. `scripts/make_icon.py` pads the artwork instead of cropping it and derives the dark version without halos.
+
+## v0.5.3 (2026-09-09)
+- Icon source repaired (selection marks removed from the artwork).
+
 ## v0.5.2 (2026-09-09)
 - New icon (artwork by the author, light and dark versions in `assets/`); the web UI uses the dark one.
 
