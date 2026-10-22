@@ -166,3 +166,11 @@ See [Devices, notifications and API keys › Users and syncs](Devices-Notificati
 | `POST` | `/api/v1/devices/prune` | `{"days": N}` → `{"removed": [names]}`: removes the devices not seen for N days (never the caller's), closes their sessions, drops their metrics and sends a notification. API-key-only or ADMIN sessions. |
 
 The registry itself (`GET /api/v1/devices`, `DELETE /api/v1/devices/{id}`, `DELETE /api/v1/devices`) is described in [Devices, notifications and API keys](Devices-Notifications-and-API-Keys).
+
+## Notification settings (0.18+)
+
+| Method | Path | Notes |
+|---|---|---|
+| `GET` | `/api/v1/notify/settings` | Admin. Current channels with secrets masked (`has*` flags), `source`: env or file. |
+| `PUT` | `/api/v1/notify/settings` | Admin. `{unraidEnabled, unraidApiKey, smtpHost, smtpPort, smtpTls, smtpUser, smtpPassword, smtpFrom, smtpTo, telegramToken, telegramChatId}` → saved in `/config/notify.json`, applied immediately; an empty or masked secret keeps the stored one. |
+| `DELETE` | `/api/v1/notify/settings` | Admin. Removes the file and returns to the container variables. |

@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.18.0 (2026-10-22)
+- **Notification channels configurable from the web UI** (Settings › Notifications, ADMIN key or administrator): Unraid notifications on/off with an optional ADMIN API key, e-mail (server, port, STARTTLS/TLS/none, user, password, from, to) and Telegram (bot token, chat id). Saved in `/config/notify.json` (mode 0600) and applied at once; the container variables (`NOTIFY_UNRAID`, `SMTP_*`, `TELEGRAM_*`) remain the defaults and are used again with *Back to the container variables*. Secrets never come back to the browser (a placeholder says they are set; leaving a field empty keeps the stored value). Every change is logged as an *Administration* event of the device that made it.
+- **Send a test** is back, in the header of the Notifications card; the result (channels reached, errors) is shown under it.
+- API: `GET`/`PUT`/`DELETE /api/v1/notify/settings`.
+- The Notifications card spans the full width while open.
+
 ## v0.17.0 (2026-10-22)
 Web UI, second review of 22 Oct (all nine items), plus the data they need.
 - **Health page**: a fourth tab, opened also by the header dot. It holds the health level and reasons, four **donut charts** (checks ok/warning/error, devices by state, memory in use, shares mounted or read/write vs read-only), **Unraid load over time** (CPU % and memory %, sampled by the gateway every minute with the key remembered for the web UI, 24 h at 5-minute or 7 days at hourly resolution, in memory only), **traffic through the gateway** (bytes up/down and requests over 24 h / 7 / 30 / 90 days, every device summed, with today / week / month totals) and **System information**. Health and System information left *Settings*.
