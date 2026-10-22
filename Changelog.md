@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.16.0 (2026-10-22)
+Sync conflicts between two devices of the same user, and a sane Logins counter.
+- **`GET /api/v1/fs/hash?path=…&algo=md5|sha256&quick=1`**: a content fingerprint of a file. *Quick* (default) hashes the first and last MiB plus the decimal size (files up to 2 MiB whole): cheap on a 4 GB video, enough to recognise the same file uploaded by two devices. `quick=0` hashes the whole file. Read access is checked like a download. Unraid Drive 1.5.1 computes the same fingerprint locally: when iPhone and iPad sync into the same Unraid folder, a file that exists on both sides with a different date but the same content is simply recorded as in sync, nothing is transferred and no conflict is raised.
+- **Sync pairs carry their conflict policy** (`conflicts`: `newest`, `keepBoth`, `keepExisting`, `overwrite`, `ask`) and the **`hashCheck`** flag, sent by the app on `PUT /api/v1/syncs/{id}` and shown in the sync cards of the web UI (user and device detail) — so you can see from the gateway how each device of a user resolves a clash on the same folder.
+- **Logins counter coalesced**: `Logins` on a device now advances at most once per 10 minutes (and on registration), in step with the *Sign-in* events of 0.15. The 515 "logins" of an iPhone File Provider that re-authenticated at every request are history, not sessions; the counter is not rewritten, it just stops inflating.
+
 ## v0.15.0 (2026-10-22)
 Web UI reorganised after a review of the 0.14 screens (all twelve requests of 22 Oct), plus two gateway-side fixes.
 - **Header**: the health pill is now a single **dot top-right** (green / yellow / red) with a short label; click it to open *Settings › Health*. Hovering still lists the reasons.
