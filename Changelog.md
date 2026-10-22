@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.17.0 (2026-10-22)
+Web UI, second review of 22 Oct (all nine items), plus the data they need.
+- **Health page**: a fourth tab, opened also by the header dot. It holds the health level and reasons, four **donut charts** (checks ok/warning/error, devices by state, memory in use, shares mounted or read/write vs read-only), **Unraid load over time** (CPU % and memory %, sampled by the gateway every minute with the key remembered for the web UI, 24 h at 5-minute or 7 days at hourly resolution, in memory only), **traffic through the gateway** (bytes up/down and requests over 24 h / 7 / 30 / 90 days, every device summed, with today / week / month totals) and **System information**. Health and System information left *Settings*.
+- New endpoints: `GET /api/v1/system/history?range=24h|7d` (CPU/memory samples; `sampling:false` when no key is remembered) and `GET /api/v1/metrics?range=…` (the per-device series summed for the devices the caller may see).
+- **Settings**: *Notifications* is a flat card (title and configured channels, no disclosure, no *Send a test*); the long explanations of API keys, Notifications, Users and Devices moved behind **ⓘ info buttons** (click or hover); the HTTPS note of *For the apps* is an ⓘ next to the URL; the compact cards no longer stretch to the tallest neighbour.
+- **Users**: clicking a **user name** opens a popup with that user's devices (cards, each opening the device detail); *Open* still leads to the full user page.
+- **Files**: columns resize with **touch, pencil or mouse** (Pointer Events), the dividers are wider and drawn, widths are remembered per browser, a double tap on a divider resets the column; the table keeps its natural layout until the first resize, so *Modified* is not clipped any more.
+- **Header**: the health dot stays top-right on one line also at iPad width (identity pill truncated with an ellipsis).
+- Device detail: *Logins* renamed *Sign-ins* with a note that, since 0.16, one sign-in per device every 10 minutes is counted.
+
 ## v0.16.0 (2026-10-22)
 Sync conflicts between two devices of the same user, and a sane Logins counter.
 - **`GET /api/v1/fs/hash?path=…&algo=md5|sha256&quick=1`**: a content fingerprint of a file. *Quick* (default) hashes the first and last MiB plus the decimal size (files up to 2 MiB whole): cheap on a 4 GB video, enough to recognise the same file uploaded by two devices. `quick=0` hashes the whole file. Read access is checked like a download. Unraid Drive 1.5.1 computes the same fingerprint locally: when iPhone and iPad sync into the same Unraid folder, a file that exists on both sides with a different date but the same content is simply recorded as in sync, nothing is transferred and no conflict is raised.
