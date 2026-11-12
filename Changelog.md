@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.18.1 (2026-11-12)
+Item index: requests no longer queue behind the background scan.
+- **Subtree queries use the index.** Deleting or moving a directory (and overwriting or deleting a file through the API, which removes the old entry) looked up the descendants with `LIKE`, which SQLite cannot serve from the unique index on `items.path`: every call read the whole table. On a catalogue of 1.5 million items that is 3–4 s per call (12 Nov 2026), and since the index has a single connection, every listing and upload of every client waited behind it — for hours while the full scan removed thousands of thumbnails Immich had deleted. The queries now use a path range (`path >= 'p/' AND path < 'p0'`): 2–3 ms on the same database.
+- **Moving a directory with non-ASCII characters** (e.g. `Città`) kept the wrong part of the descendants' paths (SQLite's `substr` counts characters, the code passed bytes): their ids were lost and clients re-downloaded them. Fixed.
+- **Journal pruned every hour** (in batches of 5,000 rows, with a new index on `changes(ts)`), not only at the end of a full scan: a full scan that outlives its interval never reached the prune, and the journal grew to 4.8 million rows (2 GB database).
+- **Warning when `/config` is on FUSE**: `index: database on a FUSE file system` is logged at start when the database sits on Unraid's `/mnt/user` (shfs), where every SQLite page read crosses FUSE. Map `/config` to the pool directly, e.g. `/mnt/cache/appdata/unraid-gateway`; the template now defaults to that.
+
 ## v0.18.0 (2026-10-22)
 - **Notification channels configurable from the web UI** (Settings › Notifications, ADMIN key or administrator): Unraid notifications on/off with an optional ADMIN API key, e-mail (server, port, STARTTLS/TLS/none, user, password, from, to) and Telegram (bot token, chat id). Saved in `/config/notify.json` (mode 0600) and applied at once; the container variables (`NOTIFY_UNRAID`, `SMTP_*`, `TELEGRAM_*`) remain the defaults and are used again with *Back to the container variables*. Secrets never come back to the browser (a placeholder says they are set; leaving a field empty keeps the stored value). Every change is logged as an *Administration* event of the device that made it.
 - **Send a test** is back, in the header of the Notifications card; the result (channels reached, errors) is shown under it.

@@ -29,7 +29,7 @@ All configuration is by environment variable. Booleans accept `true`/`false`; du
 
 | Container path | Host path | Purpose |
 |---|---|---|
-| `/config` | `/mnt/user/appdata/unraid-gateway` | Item index (SQLite). Optional but recommended: without it the index lives in a temporary file and is rebuilt at every restart. |
+| `/config` | `/mnt/cache/appdata/unraid-gateway` | Item index (SQLite). Optional but recommended: without it the index lives in a temporary file and is rebuilt at every restart. Point it at the pool (`/mnt/cache/…`, or your pool's name), not at `/mnt/user/…`: through Unraid's FUSE layer every database read is much slower (0.18.1 logs a warning). |
 | `/data/<share>` | `/mnt/user/<share>` | One mapping per share to expose (rw or ro). |
 | `/unraid-shares/smb-shares.conf` | `/etc/samba/smb-shares.conf` | Share security for per-user access (read-only). |
 | `/unraid-notifications` | `/tmp/notifications` | Unraid's notification spool (0.11+). With it, the gateway raises Unraid notifications (new/removed device) directly, with any API key role — nothing else to configure. Read/write. |
